@@ -1,0 +1,24 @@
+{
+  "publisherPrefix": "new",
+  "namespace": "Contoso",
+  "resources": [
+    {
+      "entry": "src/forms/account/main.ts",
+      "output": "js/forms/account/main.js",
+      "namespace": "Forms.Account.Main",
+      "type": "script"
+    },
+    {
+      "entry": "src/forms/account/quick-create.ts",
+      "output": "js/forms/account/quick-create.js",
+      "namespace": "Forms.Account.QuickCreate",
+      "type": "script"
+    },
+    {
+      "entry": "src/commands/account.ts",
+      "output": "js/commands/account.js",
+      "namespace": "Commands.Account",
+      "type": "script"
+    }
+  ]
+}

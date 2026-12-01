@@ -1,0 +1,48 @@
+{
+  "name": "dataverse-webresources-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript web resources for Dataverse model-driven apps.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OliverFlint/dataverse-webresources-template.git"
+  },
+  "scripts": {
+    "generate:types": "xrmtypesgen generate --snapshot-in config/forms.snapshot.json --out types/generated --prune",
+    "generate:types:live": "xrmtypesgen generate",
+    "check:types": "xrmtypesgen generate --snapshot-in config/forms.snapshot.json --out types/generated --check",
+    "dev": "node scripts/build.mjs --watch",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "build:debug": "npm run typecheck && node scripts/build.mjs --debug",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "validate": "npm run check:types && npm run lint && npm run format:check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.19.7",
+    "@types/xrm": "9.0.97",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.1.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12",
+    "vite": "7.3.8",
+    "xrm-mock": "3.6.2",
+    "xrmtypesgen": "2.0.0-beta.2"
+  }
+}

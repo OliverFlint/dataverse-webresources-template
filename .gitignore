@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.local/
+.env
+.env.*
+.xrmtypesgen-*
+!types/generated/.xrmtypesgen.json
