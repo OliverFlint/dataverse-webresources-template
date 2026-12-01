@@ -19,6 +19,7 @@
     "dev": "node scripts/build.mjs --watch",
     "build": "npm run typecheck && node scripts/build.mjs",
     "build:debug": "npm run typecheck && node scripts/build.mjs --debug",
+    "deploy": "node scripts/deploy.mjs",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json",
     "lint": "eslint .",
     "format": "prettier --write .",

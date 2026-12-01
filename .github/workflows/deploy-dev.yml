@@ -1,0 +1,32 @@
+name: Deploy Dataverse web resources
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: dataverse-dev-webresources
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dataverse-dev
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - run: npm run deploy -- --url "$DATAVERSE_URL" --solution "$DATAVERSE_SOLUTION"
+        env:
+          DATAVERSE_URL: ${{ vars.DATAVERSE_URL }}
+          DATAVERSE_SOLUTION: ${{ vars.DATAVERSE_SOLUTION }}
