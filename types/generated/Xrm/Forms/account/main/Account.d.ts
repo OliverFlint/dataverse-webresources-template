@@ -2,11 +2,46 @@
 declare namespace Xrm.Ext.Forms.account.main.Account {
   type Form = {
     getAttribute: {
+      (name: "createdon"): Xrm.Attributes.DateAttribute;
+      (name: "description"): Xrm.Attributes.StringAttribute;
+      (name: "donotemail"): Xrm.Attributes.BooleanAttribute;
+      (name: "industrycode"): Xrm.Attributes.OptionSetAttribute;
       (name: "name"): Xrm.Attributes.StringAttribute;
+      (name: "new_billingcustomer"): Xrm.Attributes.LookupAttribute;
+      (name: "new_creditmultiplier"): Xrm.Attributes.NumberAttribute;
+      (name: "new_externalreference"): Xrm.Attributes.NumberAttribute;
+      (name: "new_notificationrecipients"): Xrm.Attributes.LookupAttribute;
+      (name: "new_riskscore"): Xrm.Attributes.NumberAttribute;
+      (name: "numberofemployees"): Xrm.Attributes.NumberAttribute;
+      (name: "ownerid"): Xrm.Attributes.LookupAttribute;
+      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
+      (name: "revenue"): Xrm.Attributes.NumberAttribute;
+      (name: "statecode"): Xrm.Attributes.OptionSetAttribute;
+      (name: "statuscode"): Xrm.Attributes.OptionSetAttribute;
       (name: "telephone1"): Xrm.Attributes.StringAttribute;
     } & Xrm.FormContext['getAttribute'];
     getControl: {
+      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
+      (name: "IFRAME_AccountReference"): Xrm.Controls.IframeControl;
+      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
+      (name: "WebResource_AccountHelp"): Xrm.Controls.FramedControl;
+      (name: "createdon"): Xrm.Controls.DateControl;
+      (name: "description"): Xrm.Controls.StringControl;
+      (name: "donotemail"): Xrm.Controls.BooleanControl;
+      (name: "industrycode"): Xrm.Controls.OptionSetControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "name1"): Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
+      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): Xrm.Controls.NumberControl;
+      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
+      (name: "new_riskscore"): Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): Xrm.Controls.NumberControl;
+      (name: "ownerid"): Xrm.Controls.LookupControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
+      (name: "revenue"): Xrm.Controls.NumberControl;
+      (name: "statecode"): Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): Xrm.Controls.OptionSetControl;
       (name: "telephone1"): Xrm.Controls.StringControl;
     } & Xrm.FormContext['getControl'];
     data: { attributes: Attributes } & Xrm.Data;
@@ -14,18 +49,54 @@ declare namespace Xrm.Ext.Forms.account.main.Account {
   } & Xrm.FormContext;
   type Attributes = {
     get: {
+      (name: "createdon"): Xrm.Attributes.DateAttribute;
+      (name: "description"): Xrm.Attributes.StringAttribute;
+      (name: "donotemail"): Xrm.Attributes.BooleanAttribute;
+      (name: "industrycode"): Xrm.Attributes.OptionSetAttribute;
       (name: "name"): Xrm.Attributes.StringAttribute;
+      (name: "new_billingcustomer"): Xrm.Attributes.LookupAttribute;
+      (name: "new_creditmultiplier"): Xrm.Attributes.NumberAttribute;
+      (name: "new_externalreference"): Xrm.Attributes.NumberAttribute;
+      (name: "new_notificationrecipients"): Xrm.Attributes.LookupAttribute;
+      (name: "new_riskscore"): Xrm.Attributes.NumberAttribute;
+      (name: "numberofemployees"): Xrm.Attributes.NumberAttribute;
+      (name: "ownerid"): Xrm.Attributes.LookupAttribute;
+      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
+      (name: "revenue"): Xrm.Attributes.NumberAttribute;
+      (name: "statecode"): Xrm.Attributes.OptionSetAttribute;
+      (name: "statuscode"): Xrm.Attributes.OptionSetAttribute;
       (name: "telephone1"): Xrm.Attributes.StringAttribute;
     } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>;
   type Controls = {
     get: {
+      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
+      (name: "IFRAME_AccountReference"): Xrm.Controls.IframeControl;
+      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
+      (name: "WebResource_AccountHelp"): Xrm.Controls.FramedControl;
+      (name: "createdon"): Xrm.Controls.DateControl;
+      (name: "description"): Xrm.Controls.StringControl;
+      (name: "donotemail"): Xrm.Controls.BooleanControl;
+      (name: "industrycode"): Xrm.Controls.OptionSetControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "name1"): Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
+      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): Xrm.Controls.NumberControl;
+      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
+      (name: "new_riskscore"): Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): Xrm.Controls.NumberControl;
+      (name: "ownerid"): Xrm.Controls.LookupControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
+      (name: "revenue"): Xrm.Controls.NumberControl;
+      (name: "statecode"): Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): Xrm.Controls.OptionSetControl;
       (name: "telephone1"): Xrm.Controls.StringControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tabs = {
     get: {
+      (name: "DETAILS_TAB"): Tab_1;
       (name: "SUMMARY_TAB"): Tab_0;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Tab>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Tab>;
@@ -33,13 +104,62 @@ declare namespace Xrm.Ext.Forms.account.main.Account {
   type Tab_0_Section_0 = { controls: Tab_0_Section_0_Controls } & Xrm.Controls.Section;
   type Tab_0_Section_0_Controls = {
     get: {
+      (name: "description"): Xrm.Controls.StringControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "ownerid"): Xrm.Controls.LookupControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
       (name: "telephone1"): Xrm.Controls.StringControl;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
+  type Tab_0_Section_1 = { controls: Tab_0_Section_1_Controls } & Xrm.Controls.Section;
+  type Tab_0_Section_1_Controls = {
+    get: {
+      (name: "createdon"): Xrm.Controls.DateControl;
+      (name: "donotemail"): Xrm.Controls.BooleanControl;
+      (name: "industrycode"): Xrm.Controls.OptionSetControl;
+      (name: "statecode"): Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): Xrm.Controls.OptionSetControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_0_Sections = {
     get: {
       (name: "ACCOUNT_INFORMATION"): Tab_0_Section_0;
+      (name: "ACCOUNT_STATUS"): Tab_0_Section_1;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.Section>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.Section>;
+  type Tab_1 = { sections: Tab_1_Sections } & Xrm.Controls.Tab;
+  type Tab_1_Section_0 = { controls: Tab_1_Section_0_Controls } & Xrm.Controls.Section;
+  type Tab_1_Section_0_Controls = {
+    get: {
+      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): Xrm.Controls.NumberControl;
+      (name: "new_riskscore"): Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): Xrm.Controls.NumberControl;
+      (name: "revenue"): Xrm.Controls.NumberControl;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
+  type Tab_1_Section_1 = { controls: Tab_1_Section_1_Controls } & Xrm.Controls.Section;
+  type Tab_1_Section_1_Controls = {
+    get: {
+      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
+      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
+      (name: "name1"): Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
+      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
+  type Tab_1_Section_2 = { controls: Tab_1_Section_2_Controls } & Xrm.Controls.Section;
+  type Tab_1_Section_2_Controls = {
+    get: {
+      (name: "IFRAME_AccountReference"): Xrm.Controls.IframeControl;
+      (name: "WebResource_AccountHelp"): Xrm.Controls.FramedControl;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
+  type Tab_1_Sections = {
+    get: {
+      (name: "ACCOUNT_HELP"): Tab_1_Section_2;
+      (name: "ACCOUNT_METRICS"): Tab_1_Section_0;
+      (name: "ACCOUNT_RELATIONSHIPS"): Tab_1_Section_1;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Section>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Section>;
 }

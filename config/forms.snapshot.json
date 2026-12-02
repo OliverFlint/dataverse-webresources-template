@@ -29,6 +29,131 @@
                   "name": "telephone1",
                   "attribute": "telephone1",
                   "classId": "4273edbd-ac1d-40d3-9fb2-095c621b552d"
+                },
+                {
+                  "name": "primarycontactid",
+                  "attribute": "primarycontactid",
+                  "classId": "270bd3db-d9af-4782-9025-509e298dec0a"
+                },
+                {
+                  "name": "ownerid",
+                  "attribute": "ownerid",
+                  "classId": "270bd3db-d9af-4782-9025-509e298dec0a"
+                },
+                {
+                  "name": "description",
+                  "attribute": "description",
+                  "classId": "e0dece4b-6fc8-4a8f-a065-082708572369"
+                }
+              ]
+            },
+            {
+              "name": "ACCOUNT_STATUS",
+              "controls": [
+                {
+                  "name": "createdon",
+                  "attribute": "createdon",
+                  "classId": "5b773807-9fb2-42db-97c3-7a91eff8adff"
+                },
+                {
+                  "name": "donotemail",
+                  "attribute": "donotemail",
+                  "classId": "b0c6723a-8503-4fd7-bb28-c8a06ac933c2"
+                },
+                {
+                  "name": "industrycode",
+                  "attribute": "industrycode",
+                  "classId": "3ef39988-22bb-4f0b-bbbe-64b5a3748aee"
+                },
+                {
+                  "name": "statecode",
+                  "attribute": "statecode",
+                  "classId": "3ef39988-22bb-4f0b-bbbe-64b5a3748aee"
+                },
+                {
+                  "name": "statuscode",
+                  "attribute": "statuscode",
+                  "classId": "3ef39988-22bb-4f0b-bbbe-64b5a3748aee"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DETAILS_TAB",
+          "sections": [
+            {
+              "name": "ACCOUNT_METRICS",
+              "controls": [
+                {
+                  "name": "revenue",
+                  "attribute": "revenue",
+                  "classId": "c3efe0c3-0ec6-42be-8349-cbd9079dfd8e"
+                },
+                {
+                  "name": "numberofemployees",
+                  "attribute": "numberofemployees",
+                  "classId": "c3efe0c3-0ec6-42be-8349-cbd9079dfd8e"
+                },
+                {
+                  "name": "new_externalreference",
+                  "attribute": "new_externalreference",
+                  "classId": "c3efe0c3-0ec6-42be-8349-cbd9079dfd8e"
+                },
+                {
+                  "name": "new_creditmultiplier",
+                  "attribute": "new_creditmultiplier",
+                  "classId": "c3efe0c3-0ec6-42be-8349-cbd9079dfd8e"
+                },
+                {
+                  "name": "new_riskscore",
+                  "attribute": "new_riskscore",
+                  "classId": "c3efe0c3-0ec6-42be-8349-cbd9079dfd8e"
+                }
+              ]
+            },
+            {
+              "name": "ACCOUNT_RELATIONSHIPS",
+              "controls": [
+                {
+                  "name": "name1",
+                  "attribute": "name",
+                  "classId": "4273edbd-ac1d-40d3-9fb2-095c621b552d"
+                },
+                {
+                  "name": "new_billingcustomer",
+                  "attribute": "new_billingcustomer",
+                  "classId": "270bd3db-d9af-4782-9025-509e298dec0a"
+                },
+                {
+                  "name": "new_notificationrecipients",
+                  "attribute": "new_notificationrecipients",
+                  "classId": "270bd3db-d9af-4782-9025-509e298dec0a"
+                },
+                {
+                  "name": "Contacts_Subgrid",
+                  "attribute": null,
+                  "classId": "e7a81278-8635-4d9e-8d4d-59480b391c5b"
+                },
+                {
+                  "name": "Primary_Contact_Quick_View",
+                  "attribute": null,
+                  "classId": "69af7dca-2e3b-4ee7-9201-0da731dd2413"
+                }
+              ]
+            },
+            {
+              "name": "ACCOUNT_HELP",
+              "controls": [
+                {
+                  "name": "WebResource_AccountHelp",
+                  "attribute": null,
+                  "classId": "fd2a7985-3187-444e-908d-6624b21f69c0"
+                },
+                {
+                  "name": "IFRAME_AccountReference",
+                  "attribute": null,
+                  "classId": "9fdf5f91-88b1-47f4-ad53-c11efc01a01d"
                 }
               ]
             }
@@ -52,6 +177,16 @@
                   "name": "name",
                   "attribute": "name",
                   "classId": "4273edbd-ac1d-40d3-9fb2-095c621b552d"
+                },
+                {
+                  "name": "primarycontactid",
+                  "attribute": "primarycontactid",
+                  "classId": "270bd3db-d9af-4782-9025-509e298dec0a"
+                },
+                {
+                  "name": "description",
+                  "attribute": "description",
+                  "classId": "e0dece4b-6fc8-4a8f-a065-082708572369"
                 }
               ]
             }
@@ -65,8 +200,68 @@
       "name": "account",
       "attributes": [
         {
+          "name": "createdon",
+          "kind": "DateTime"
+        },
+        {
+          "name": "description",
+          "kind": "Memo"
+        },
+        {
+          "name": "donotemail",
+          "kind": "Boolean"
+        },
+        {
+          "name": "industrycode",
+          "kind": "Picklist"
+        },
+        {
           "name": "name",
           "kind": "String"
+        },
+        {
+          "name": "new_billingcustomer",
+          "kind": "Customer"
+        },
+        {
+          "name": "new_creditmultiplier",
+          "kind": "Decimal"
+        },
+        {
+          "name": "new_externalreference",
+          "kind": "BigInt"
+        },
+        {
+          "name": "new_notificationrecipients",
+          "kind": "PartyList"
+        },
+        {
+          "name": "new_riskscore",
+          "kind": "Double"
+        },
+        {
+          "name": "numberofemployees",
+          "kind": "Integer"
+        },
+        {
+          "name": "ownerid",
+          "kind": "Owner"
+        },
+        {
+          "name": "primarycontactid",
+          "kind": "Lookup"
+        },
+        {
+          "name": "revenue",
+          "kind": "Money"
+        },
+        {
+          "name": "statecode",
+          "kind": "State"
+        },
+        {
+          "name": "statuscode",
+          "kind": "Status"
         },
         {
           "name": "telephone1",

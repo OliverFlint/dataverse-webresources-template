@@ -86,22 +86,17 @@ Microsoft documents [form execution context](https://learn.microsoft.com/en-us/p
 
 Dataverse Dev Proxy launches a dedicated Edge or Chrome session on Windows. It serves matching web resource requests from `dist/` so you can test edits in your development app between deployments. Deploy and register the resources in your development app first so it requests the configured resource names. [Dataverse Dev Proxy](https://github.com/OliverFlint/dataverse-dev-proxy)
 
-1. Create `.local/dataverse-dev.json` and substitute your development environment URL and app ID. Choose `"chrome"` if you use Chrome.
-
-   ```json
-   {
-     "environment": "https://example.crm.dynamics.com",
-     "startUrl": "https://example.crm.dynamics.com/main.aspx?appid=YOUR_APP_ID",
-     "browser": "msedge"
-   }
-   ```
-
-2. Run `npm run dev` in one terminal and wait for the first build. Run `npm run dev:proxy` in a second terminal.
+1. Run `npm run dev` in one terminal and wait for the first build. Run `npm run dev:proxy` in a second terminal.
+2. On first run, enter your development environment URL (for example, `https://example.crm.dynamics.com`), your model-driven app URL, and your browser. Press Enter to open the environment home or to accept Edge as the default browser. The command saves your answers to `.local/dataverse-dev.json` and reuses them on later runs.
 3. Sign in to the browser the proxy opens, then open the form or page you want to debug. Look for `[local]` in the proxy terminal. After editing a source file, wait for the rebuild and reload the form or page. The JavaScript debug bundles expose inline TypeScript source maps in browser DevTools.
 
 The proxy command generates its mappings from `config/webresources.json`. Restart both commands after changing the manifest, or restart just the proxy after changing its local settings. Close the dedicated browser or press Ctrl+C to stop the proxy. The settings, generated config, and browser sign-in profile live under the ignored `.local/` directory.
 
 ## Generate form declarations
+
+The [synthetic Account snapshot](config/forms.snapshot.json) covers Main and Quick Create forms, named tabs and sections, multiple controls bound to one column, all 16 column kinds recognized by this generator version, and specialized controls for a subgrid, quick view, web resource, and iframe. The extra controls and columns illustrate generated types. A live form needs its own metadata snapshot.
+
+The generator adds named lookups to the base form declarations. Use `@types/xrm` for global APIs such as `Xrm.WebApi` and `Xrm.Navigation`, and for the rest of the Client API surface it declares. [Microsoft Client API object model](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/understand-clientapi-object-model)
 
 XrmTypesGen is pinned to [2.0.0-beta.3](https://github.com/OliverFlint/XrmTypesGen/commit/ca3e9d5799801123613613a60fa06a31b3f771ee). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
 

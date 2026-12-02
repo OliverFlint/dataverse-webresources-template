@@ -2,22 +2,30 @@
 declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
   type Form = {
     getAttribute: {
+      (name: "description"): Xrm.Attributes.StringAttribute;
       (name: "name"): Xrm.Attributes.StringAttribute;
+      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
     } & Xrm.FormContext['getAttribute'];
     getControl: {
+      (name: "description"): Xrm.Controls.StringControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
     } & Xrm.FormContext['getControl'];
     data: { attributes: Attributes } & Xrm.Data;
     ui: { tabs: Tabs; controls: Controls } & Xrm.Ui;
   } & Xrm.FormContext;
   type Attributes = {
     get: {
+      (name: "description"): Xrm.Attributes.StringAttribute;
       (name: "name"): Xrm.Attributes.StringAttribute;
+      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
     } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>;
   type Controls = {
     get: {
+      (name: "description"): Xrm.Controls.StringControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tabs = {
@@ -29,7 +37,9 @@ declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
   type Tab_0_Section_0 = { controls: Tab_0_Section_0_Controls } & Xrm.Controls.Section;
   type Tab_0_Section_0_Controls = {
     get: {
+      (name: "description"): Xrm.Controls.StringControl;
       (name: "name"): Xrm.Controls.StringControl;
+      (name: "primarycontactid"): Xrm.Controls.LookupControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_0_Sections = {
