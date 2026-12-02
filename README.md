@@ -82,6 +82,25 @@ Save and publish the form and command changes, then test them in the app. Export
 
 Microsoft documents [form execution context](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/clientapi-execution-context) and [classic command parameters](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/pass-data-page-parameter-ribbon-actions).
 
+## Debug in a model-driven app
+
+Dataverse Dev Proxy launches a dedicated Edge or Chrome session on Windows. It serves matching web resource requests from `dist/` so you can test edits in your development app between deployments. Deploy and register the resources in your development app first so it requests the configured resource names. [Dataverse Dev Proxy](https://github.com/OliverFlint/dataverse-dev-proxy)
+
+1. Create `.local/dataverse-dev.json` and substitute your development environment URL and app ID. Choose `"chrome"` if you use Chrome.
+
+   ```json
+   {
+     "environment": "https://example.crm.dynamics.com",
+     "startUrl": "https://example.crm.dynamics.com/main.aspx?appid=YOUR_APP_ID",
+     "browser": "msedge"
+   }
+   ```
+
+2. Run `npm run dev` in one terminal and wait for the first build. Run `npm run dev:proxy` in a second terminal.
+3. Sign in to the browser the proxy opens, then open the form or page you want to debug. Look for `[local]` in the proxy terminal. After editing a source file, wait for the rebuild and reload the form or page. The JavaScript debug bundles expose inline TypeScript source maps in browser DevTools.
+
+The proxy command generates its mappings from `config/webresources.json`. Restart both commands after changing the manifest, or restart just the proxy after changing its local settings. Close the dedicated browser or press Ctrl+C to stop the proxy. The settings, generated config, and browser sign-in profile live under the ignored `.local/` directory.
+
 ## Generate form declarations
 
 XrmTypesGen is pinned to [2.0.0-beta.2](https://github.com/OliverFlint/XrmTypesGen/commit/bd78948a7c8d621d26ae633d8049b7d871fc05e7). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
@@ -114,7 +133,7 @@ The beta also supports `device-code` and `client-secret` authentication. See the
 
 GitHub Actions and Azure Pipelines run `npm ci` and `npm run validate`, then publish `dist/` as the `web-resources` artifact. Both pipelines check the committed snapshot offline and use zero Dataverse credentials. For Azure Repos, configure a Build Validation policy on `main` for pull requests. [Azure Repos pipeline triggers](https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops)
 
-Use the manual workflows below to deploy to development. Release automation and Dataverse Dev Proxy integration are planned for V2.
+Use the manual workflows below to deploy to development. The local proxy runs on demand.
 
 ### Deploy from GitHub Actions or Azure Pipelines
 

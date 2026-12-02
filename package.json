@@ -17,6 +17,7 @@
     "generate:types:live": "xrmtypesgen generate",
     "check:types": "xrmtypesgen generate --snapshot-in config/forms.snapshot.json --out types/generated --check",
     "dev": "node scripts/build.mjs --watch",
+    "dev:proxy": "node scripts/configure-dev-proxy.mjs && dataverse-dev-proxy start --config .local/dataverse-dev.generated.json",
     "build": "npm run typecheck && node scripts/build.mjs",
     "build:debug": "npm run typecheck && node scripts/build.mjs --debug",
     "deploy": "node scripts/deploy.mjs",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@oliverflint/dataverse-dev-proxy": "1.0.0",
     "@types/node": "22.19.7",
     "@types/xrm": "9.0.97",
     "@vitest/coverage-v8": "4.1.12",
