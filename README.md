@@ -1,6 +1,6 @@
 # Dataverse Web Resources Template
 
-A TypeScript starter for JavaScript web resources in Dynamics 365 and Power Apps model-driven apps. Each entry point builds into a standalone browser script and exposes the handlers Dataverse calls.
+A starter for JavaScript, HTML, CSS, and image web resources in Dynamics 365 and Power Apps model-driven apps. TypeScript entry points build into standalone browser scripts that expose the handlers Dataverse calls.
 
 ## Get started
 
@@ -14,7 +14,37 @@ The examples use a synthetic Account metadata snapshot. They build and test with
 
 Set the solution publisher prefix and JavaScript namespace in [config/webresources.json](config/webresources.json). Add your form and command handlers under `src/`, export them by name, and register their entry points in the manifest. Run `npm run build` after editing the configuration or scripts.
 
-Each manifest entry maps a TypeScript module to its configured output file under `dist/`. The Dataverse name is the publisher prefix followed by `_/` and the output path. The global name joins the root namespace and the entry's namespace. `dist/webresources.json` lists those resolved mappings for registration.
+Each manifest entry maps a source file to its configured output path under `dist/`. The Dataverse name is the publisher prefix followed by `_/` and the output path. For scripts, the global name joins the root namespace and the entry's namespace. `dist/webresources.json` lists the resolved names and Dataverse resource types.
+
+### Add HTML, CSS, and images
+
+The starter includes an [Account help page](src/pages/account.html), its [stylesheet](src/pages/account.css), and a [PNG icon](src/pages/logo.png). Open `dist/pages/account.html` after building to preview it locally. After deploying with the default prefix, use `new_/pages/account.html` if you want to add the help page to a model-driven form as a web resource.
+
+Place your own files under `src/` and add an entry for each file to the manifest's `resources` array. The starter uses these entries.
+
+```json
+[
+  {
+    "type": "html",
+    "entry": "src/pages/account.html",
+    "output": "pages/account.html",
+    "minify": true
+  },
+  {
+    "type": "css",
+    "entry": "src/pages/account.css",
+    "output": "pages/account.css",
+    "minify": true
+  },
+  { "type": "image", "entry": "src/pages/logo.png", "output": "pages/logo.png" }
+]
+```
+
+The build copies these files as-is by default, and `npm run dev` watches them for changes. Use lowercase paths and supported extensions (`.htm` or `.html`, `.css`, `.png`, `.jpg` or `.jpeg`, `.gif`, `.ico`, and `.svg`). Only script entries use a namespace.
+
+Set `"minify": true` on an HTML or CSS entry to minify it in `npm run build` and `npm run validate`. Debug and watch builds copy the original files. HTML minification collapses whitespace conservatively and leaves inline scripts and styles alone. Omit the option or set it to `false` for pages that need exact whitespace.
+
+Write relative links against the **output** layout. With the paths above, the HTML can use `href="./account.css"` and `src="./logo.png"`. Use `../js/...` to reference a script under the template's `js/` output folder. Include every referenced local file in the manifest.
 
 ## Deploy web resources to development
 
@@ -27,11 +57,11 @@ npm run deploy -- --url https://example.crm.dynamics.com --solution ExampleSolut
 npm run deploy -- --url https://example.crm.dynamics.com --solution ExampleSolution
 ```
 
-The dry run checks the local manifest and files and lists the target and resource names without contacting Dataverse. The deploy command matches resources by name, creates missing scripts, and updates existing scripts only when their content differs. If the matching content is already uploaded but still unpublished, the command publishes it without uploading it again. Scripts whose uploaded and published content both match are skipped.
+The dry run checks the local manifest and files and lists the target and resource names without contacting Dataverse. The deploy command matches resources by name, creates missing resources with the configured Dataverse type, and updates existing resources only when their content differs. If the matching content is already uploaded but still unpublished, the command publishes it without uploading it again. Resources whose uploaded and published content both match are skipped.
 
 Run one deployment at a time per environment. If a request fails, earlier uploads may already exist. Correct the error and rerun the command to finish uploading and publishing.
 
-You can also upload the files from `dist/js/` as JavaScript web resources in Power Apps, using the names from `dist/webresources.json`.
+You can also upload the files from `dist/` manually in Power Apps, using the names and types from `dist/webresources.json`.
 
 ## Register the example handlers
 

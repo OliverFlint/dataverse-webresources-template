@@ -1,9 +1,10 @@
 import { spawn } from 'node:child_process';
-import { lstat, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { extname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, context } from 'esbuild';
+import { minify as minifyHtml } from 'html-minifier-terser';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -12,6 +13,28 @@ const namespaceSegment = /^[A-Za-z_$][\w$]*$/;
 const reservedSegments = new Set([...Object.getOwnPropertyNames(Object.prototype), 'prototype']);
 const entryPath = /^src\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.ts$/;
 const outputPath = /^js\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.js$/;
+const assetPath = /^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.[a-z]+$/;
+const assetTypes = new Map([
+  [
+    'html',
+    new Map([
+      ['.htm', 1],
+      ['.html', 1],
+    ]),
+  ],
+  ['css', new Map([['.css', 2]])],
+  [
+    'image',
+    new Map([
+      ['.png', 5],
+      ['.jpg', 6],
+      ['.jpeg', 6],
+      ['.gif', 7],
+      ['.ico', 10],
+      ['.svg', 11],
+    ]),
+  ],
+]);
 
 export async function readResources() {
   const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
@@ -19,26 +42,56 @@ export async function readResources() {
   if (
     typeof publisherPrefix !== 'string' ||
     !/^[a-z][a-z0-9]*$/.test(publisherPrefix) ||
-    typeof namespace !== 'string' ||
     !Array.isArray(resources) ||
     resources.length === 0
   ) {
     throw new Error(
-      'Set a publisher prefix, a root namespace and at least one script in config/webresources.json.',
+      'Set a publisher prefix and at least one resource in config/webresources.json.',
     );
   }
 
   const outputs = new Set();
   const namespaces = new Set();
   return resources.map((resource) => {
-    const { entry, output, namespace: suffix, type } = resource;
+    const { entry, output, namespace: suffix, type, minify } = resource;
+    if (
+      minify !== undefined &&
+      ((type !== 'html' && type !== 'css') || typeof minify !== 'boolean')
+    ) {
+      throw new Error(
+        `The minify option for ${entry} must be a boolean and is only supported for HTML and CSS.`,
+      );
+    }
+    if (typeof output !== 'string' || outputs.has(output)) {
+      throw new Error(`Invalid or duplicate output for ${entry}.`);
+    }
+    outputs.add(output);
+    const name = `${publisherPrefix}_/${output}`;
+    if (type !== 'script') {
+      const extensions = assetTypes.get(type);
+      const dataverseType = extensions?.get(extname(output));
+      if (
+        !dataverseType ||
+        !assetPath.test(output) ||
+        typeof entry !== 'string' ||
+        !entry.startsWith('src/') ||
+        !assetPath.test(entry) ||
+        extensions.get(extname(entry)) !== dataverseType ||
+        suffix !== undefined
+      ) {
+        throw new Error(
+          `Invalid static resource in config/webresources.json: ${JSON.stringify(resource)}`,
+        );
+      }
+      return { entry, output, name, type, dataverseType, ...(minify === true && { minify }) };
+    }
+
     const globalPath = `${namespace}.${suffix}`;
     if (
-      type !== 'script' ||
       typeof entry !== 'string' ||
       !entryPath.test(entry) ||
-      typeof output !== 'string' ||
       !outputPath.test(output) ||
+      typeof namespace !== 'string' ||
       typeof suffix !== 'string' ||
       globalPath
         .split('.')
@@ -49,7 +102,6 @@ export async function readResources() {
       );
     }
     if (
-      outputs.has(output) ||
       [...namespaces].some(
         (used) =>
           used === globalPath ||
@@ -57,15 +109,43 @@ export async function readResources() {
           globalPath.startsWith(`${used}.`),
       )
     ) {
-      throw new Error(`Duplicate output or overlapping namespace for ${entry}.`);
+      throw new Error(`Overlapping namespace for ${entry}.`);
     }
-    outputs.add(output);
     namespaces.add(globalPath);
-    return { entry, output, namespace: globalPath, name: `${publisherPrefix}_/${output}` };
+    return { entry, output, namespace: globalPath, name, type, dataverseType: 3 };
   });
 }
 
 export function bundleOptions(resource, production) {
+  if (resource.type !== 'script') {
+    const minify = production && resource.minify === true;
+    const extension = extname(resource.entry);
+    return {
+      absWorkingDir: root,
+      entryPoints: [resource.entry],
+      outfile: resolve(dist, resource.output),
+      loader: { [extension]: minify && resource.type === 'css' ? 'css' : 'copy' },
+      minify,
+      plugins:
+        minify && resource.type === 'html'
+          ? [
+              {
+                name: 'minify-html',
+                setup(builder) {
+                  builder.onLoad({ filter: /\.html?$/ }, async ({ path }) => ({
+                    contents: await minifyHtml(await readFile(path, 'utf8'), {
+                      collapseWhitespace: true,
+                      conservativeCollapse: true,
+                    }),
+                    loader: 'copy',
+                  }));
+                },
+              },
+            ]
+          : [],
+      logLevel: 'info',
+    };
+  }
   return {
     absWorkingDir: root,
     stdin: {
@@ -107,8 +187,21 @@ async function run(mode) {
   await rm(dist, { recursive: true, force: true });
 
   if (mode !== '--watch') {
-    await Promise.all(options.map((option) => build(option)));
-    await writeFile(resolve(dist, 'webresources.json'), JSON.stringify(resources, null, 2) + '\n');
+    await Promise.all(options.map((option) => build({ ...option, logLevel: 'warning' })));
+    const manifest = 'webresources.json';
+    await writeFile(resolve(dist, manifest), JSON.stringify(resources, null, 2) + '\n');
+    const outputs = [...resources.map(({ output }) => output), manifest];
+    const sizes = await Promise.all(
+      outputs.map(async (output) => (await stat(resolve(dist, output))).size),
+    );
+    const width = Math.max(...outputs.map((output) => output.length));
+    const bytes = sizes.map((size) => String(size));
+    const sizeWidth = Math.max(...bytes.map((size) => size.length));
+
+    console.log(`\nBuilt ${resources.length} web resources in dist/\n`);
+    for (const [index, output] of outputs.entries()) {
+      console.log(`  ${output.padEnd(width)}  ${bytes[index].padStart(sizeWidth)} B`);
+    }
     return;
   }
 

@@ -19,6 +19,23 @@
       "output": "js/commands/account.js",
       "namespace": "Commands.Account",
       "type": "script"
+    },
+    {
+      "entry": "src/pages/account.html",
+      "output": "pages/account.html",
+      "type": "html",
+      "minify": true
+    },
+    {
+      "entry": "src/pages/account.css",
+      "output": "pages/account.css",
+      "type": "css",
+      "minify": true
+    },
+    {
+      "entry": "src/pages/logo.png",
+      "output": "pages/logo.png",
+      "type": "image"
     }
   ]
 }

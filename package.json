@@ -38,11 +38,12 @@
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.8",
     "globals": "17.1.0",
+    "html-minifier-terser": "7.2.0",
     "prettier": "3.10.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "4.1.12",
     "vite": "7.3.8",
+    "vitest": "4.1.12",
     "xrm-mock": "3.6.2",
     "xrmtypesgen": "2.0.0-beta.2"
   }

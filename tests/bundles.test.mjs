@@ -7,14 +7,16 @@ let bundles;
 beforeAll(async () => {
   const resources = await readResources();
   bundles = await Promise.all(
-    resources.map(async (resource) => {
-      const result = await build({
-        ...bundleOptions(resource, true),
-        write: false,
-        logLevel: 'silent',
-      });
-      return result.outputFiles[0].text;
-    }),
+    resources
+      .filter(({ type }) => type === 'script')
+      .map(async (resource) => {
+        const result = await build({
+          ...bundleOptions(resource, true),
+          write: false,
+          logLevel: 'silent',
+        });
+        return result.outputFiles[0].text;
+      }),
   );
 });
 

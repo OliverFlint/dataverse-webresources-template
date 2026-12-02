@@ -4,7 +4,6 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { readResources } from './build.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
-const scriptType = 3;
 const guid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const usage = 'npm run deploy -- --url <Dataverse URL> --solution <unique name> [--dry-run]';
 
@@ -66,7 +65,7 @@ function query(path, select, filter) {
   return `${path}?${new URLSearchParams({ $select: select, $filter: filter, $top: '2' })}`;
 }
 
-async function findResource(request, name) {
+async function findResource(request, name, dataverseType) {
   const select = 'webresourceid,webresourcetype,ismanaged,content';
   const filter = `name eq '${name}'`;
   const [drafts, published] = await Promise.all([
@@ -80,8 +79,10 @@ async function findResource(request, name) {
   );
   const [existing] = matches.values();
   if (matches.size > 1) throw new Error(`Multiple web resources match ${name}.`);
-  if (existing && (existing.ismanaged !== false || existing.webresourcetype !== scriptType)) {
-    throw new Error(`${name} must be an unmanaged JavaScript web resource.`);
+  if (existing && (existing.ismanaged !== false || existing.webresourcetype !== dataverseType)) {
+    throw new Error(
+      `${name} must be an unmanaged web resource of Dataverse type ${dataverseType}.`,
+    );
   }
   return { existing, publishedContent: published.value[0]?.content };
 }
@@ -118,8 +119,9 @@ async function deploy() {
     );
   }
   const uploads = await Promise.all(
-    resources.map(async ({ name, output }) => ({
+    resources.map(async ({ name, output, dataverseType }) => ({
       name,
+      dataverseType,
       content: (await readFile(new URL(output, dist))).toString('base64'),
     })),
   );
@@ -147,12 +149,12 @@ async function deploy() {
   const plan = await Promise.all(
     uploads.map(async (upload) => ({
       ...upload,
-      ...(await findResource(request, upload.name)),
+      ...(await findResource(request, upload.name, upload.dataverseType)),
     })),
   );
   const headers = { 'MSCRM.SolutionUniqueName': solution };
   const ids = [];
-  for (const { name, content, existing, publishedContent } of plan) {
+  for (const { name, content, dataverseType, existing, publishedContent } of plan) {
     if (existing) {
       if (existing.content !== content) {
         await request(`webresourceset(${existing.webresourceid})`, {
@@ -171,7 +173,7 @@ async function deploy() {
     } else {
       const created = await request('webresourceset?$select=webresourceid', {
         method: 'POST',
-        body: { name, displayname: name, content, webresourcetype: scriptType },
+        body: { name, displayname: name, content, webresourcetype: dataverseType },
         headers: { ...headers, Prefer: 'return=representation' },
       });
       ids.push(created.webresourceid);
@@ -189,7 +191,7 @@ async function deploy() {
       ParameterXml: `<importexportxml><webresources>${entries.join('')}</webresources></importexportxml>`,
     },
   });
-  console.log(`Published ${ids.length} JavaScript web resources.`);
+  console.log(`Published ${ids.length} web resources.`);
 }
 
 await deploy().catch((error) => {

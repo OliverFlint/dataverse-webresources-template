@@ -1,0 +1,39 @@
+:root {
+  color: #18352e;
+  background: #f4f5ef;
+  font:
+    100% / 1.6 'Segoe UI',
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  max-inline-size: 38rem;
+  margin-inline: auto;
+  border-block-start: 4px solid #23725f;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff;
+}
+
+main > div {
+  flex: 1 1 16rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font:
+    600 1.75rem / 1.2 Georgia,
+    serif;
+}
+
+p {
+  margin: 0;
+}
