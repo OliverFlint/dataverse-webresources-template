@@ -103,7 +103,7 @@ The proxy command generates its mappings from `config/webresources.json`. Restar
 
 ## Generate form declarations
 
-XrmTypesGen is pinned to [2.0.0-beta.2](https://github.com/OliverFlint/XrmTypesGen/commit/bd78948a7c8d621d26ae633d8049b7d871fc05e7). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
+XrmTypesGen is pinned to [2.0.0-beta.3](https://github.com/OliverFlint/XrmTypesGen/commit/ca3e9d5799801123613613a60fa06a31b3f771ee). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
 
 ```sh
 npm run generate:types
@@ -127,7 +127,7 @@ npm run generate:types:live -- --url https://example.crm.dynamics.com --auth azu
 
 Use a fresh filename for each export. Review the snapshot before committing because it can include your environment URL and form metadata. Once reviewed, replace `config/forms.snapshot.json`. The generator binds its output manifest to an environment and selector. If you're replacing the starter snapshot or changing either source value, remove the old tracked `types/generated/` directory with `git rm -r types/generated` before regenerating. For subsequent captures from the same source, generate over the existing directory. Update your handler casts and tests to match the generated form names, run `npm run format` and `npm run validate`, then stage the reviewed snapshot and declarations.
 
-The beta also supports `device-code` and `client-secret` authentication. See the [published source documentation](https://github.com/OliverFlint/XrmTypesGen/blob/bd78948a7c8d621d26ae633d8049b7d871fc05e7/README.md) for details.
+The beta also supports `device-code` and `client-secret` authentication. See the [published source documentation](https://github.com/OliverFlint/XrmTypesGen/blob/ca3e9d5799801123613613a60fa06a31b3f771ee/README.md) for details.
 
 ## Continuous integration
 
