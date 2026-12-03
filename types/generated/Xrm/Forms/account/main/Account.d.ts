@@ -2,96 +2,100 @@
 declare namespace Xrm.Ext.Forms.account.main.Account {
   type Form = {
     getAttribute: {
-      (name: "createdon"): Xrm.Attributes.DateAttribute;
-      (name: "description"): Xrm.Attributes.StringAttribute;
-      (name: "donotemail"): Xrm.Attributes.BooleanAttribute;
-      (name: "industrycode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "name"): Xrm.Attributes.StringAttribute;
-      (name: "new_billingcustomer"): Xrm.Attributes.LookupAttribute;
-      (name: "new_creditmultiplier"): Xrm.Attributes.NumberAttribute;
-      (name: "new_externalreference"): Xrm.Attributes.NumberAttribute;
-      (name: "new_notificationrecipients"): Xrm.Attributes.LookupAttribute;
-      (name: "new_riskscore"): Xrm.Attributes.NumberAttribute;
-      (name: "numberofemployees"): Xrm.Attributes.NumberAttribute;
-      (name: "ownerid"): Xrm.Attributes.LookupAttribute;
-      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
-      (name: "revenue"): Xrm.Attributes.NumberAttribute;
-      (name: "statecode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "statuscode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "telephone1"): Xrm.Attributes.StringAttribute;
+      (name: "createdon"): Attribute_0;
+      (name: "description"): Attribute_1;
+      (name: "donotemail"): Attribute_2;
+      (name: "industrycode"): Attribute_3;
+      (name: "name"): Attribute_4;
+      (name: "new_billingcustomer"): Attribute_5;
+      (name: "new_contactpreferences"): Attribute_6;
+      (name: "new_creditmultiplier"): Attribute_7;
+      (name: "new_externalreference"): Attribute_8;
+      (name: "new_notificationrecipients"): Attribute_9;
+      (name: "new_riskscore"): Attribute_10;
+      (name: "numberofemployees"): Attribute_11;
+      (name: "ownerid"): Attribute_12;
+      (name: "primarycontactid"): Attribute_13;
+      (name: "revenue"): Attribute_14;
+      (name: "statecode"): Attribute_15;
+      (name: "statuscode"): Attribute_16;
+      (name: "telephone1"): Attribute_17;
     } & Xrm.FormContext['getAttribute'];
     getControl: {
-      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
+      (name: "Contacts_Subgrid"): { getEntityName(): "contact" } & Omit<Xrm.Controls.GridControl, "getEntityName">;
       (name: "IFRAME_AccountReference"): Xrm.Controls.IframeControl;
-      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
+      (name: "Primary_Contact_Quick_View"): QuickView_0;
       (name: "WebResource_AccountHelp"): Xrm.Controls.FramedControl;
-      (name: "createdon"): Xrm.Controls.DateControl;
-      (name: "description"): Xrm.Controls.StringControl;
-      (name: "donotemail"): Xrm.Controls.BooleanControl;
-      (name: "industrycode"): Xrm.Controls.OptionSetControl;
-      (name: "name"): Xrm.Controls.StringControl;
-      (name: "name1"): Xrm.Controls.StringControl;
-      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
-      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
-      (name: "new_externalreference"): Xrm.Controls.NumberControl;
-      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
-      (name: "new_riskscore"): Xrm.Controls.NumberControl;
-      (name: "numberofemployees"): Xrm.Controls.NumberControl;
-      (name: "ownerid"): Xrm.Controls.LookupControl;
-      (name: "primarycontactid"): Xrm.Controls.LookupControl;
-      (name: "revenue"): Xrm.Controls.NumberControl;
-      (name: "statecode"): Xrm.Controls.OptionSetControl;
-      (name: "statuscode"): Xrm.Controls.OptionSetControl;
-      (name: "telephone1"): Xrm.Controls.StringControl;
+      (name: "createdon"): { getAttribute(): Attribute_0 } & Xrm.Controls.DateControl;
+      (name: "description"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
+      (name: "donotemail"): { getAttribute(): Attribute_2 } & Xrm.Controls.BooleanControl;
+      (name: "industrycode"): { getAttribute(): Attribute_3 } & Xrm.Controls.OptionSetControl;
+      (name: "name"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "name1"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): { getAttribute(): Attribute_5 } & LookupControl<"account" | "contact">;
+      (name: "new_contactpreferences"): { getAttribute(): Attribute_6 } & Xrm.Controls.MultiSelectOptionSetControl;
+      (name: "new_creditmultiplier"): { getAttribute(): Attribute_7 } & Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): { getAttribute(): Attribute_8 } & Xrm.Controls.NumberControl;
+      (name: "new_notificationrecipients"): { getAttribute(): Attribute_9 } & Xrm.Controls.LookupControl;
+      (name: "new_riskscore"): { getAttribute(): Attribute_10 } & Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): { getAttribute(): Attribute_11 } & Xrm.Controls.NumberControl;
+      (name: "ownerid"): { getAttribute(): Attribute_12 } & LookupControl<"systemuser" | "team">;
+      (name: "primarycontactid"): { getAttribute(): Attribute_13 } & LookupControl<"contact">;
+      (name: "revenue"): { getAttribute(): Attribute_14 } & Xrm.Controls.NumberControl;
+      (name: "statecode"): { getAttribute(): Attribute_15 } & Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): { getAttribute(): Attribute_16 } & Xrm.Controls.OptionSetControl;
+      (name: "telephone1"): { getAttribute(): Attribute_17 } & Xrm.Controls.StringControl;
     } & Xrm.FormContext['getControl'];
-    data: { attributes: Attributes } & Xrm.Data;
-    ui: { tabs: Tabs; controls: Controls } & Xrm.Ui;
+    data: { attributes: Attributes; entity: { attributes: Attributes } & Xrm.Entity } & Xrm.Data;
+    ui: { tabs: Tabs; controls: Controls; quickForms: QuickForms } & Xrm.Ui;
   } & Xrm.FormContext;
   type Attributes = {
     get: {
-      (name: "createdon"): Xrm.Attributes.DateAttribute;
-      (name: "description"): Xrm.Attributes.StringAttribute;
-      (name: "donotemail"): Xrm.Attributes.BooleanAttribute;
-      (name: "industrycode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "name"): Xrm.Attributes.StringAttribute;
-      (name: "new_billingcustomer"): Xrm.Attributes.LookupAttribute;
-      (name: "new_creditmultiplier"): Xrm.Attributes.NumberAttribute;
-      (name: "new_externalreference"): Xrm.Attributes.NumberAttribute;
-      (name: "new_notificationrecipients"): Xrm.Attributes.LookupAttribute;
-      (name: "new_riskscore"): Xrm.Attributes.NumberAttribute;
-      (name: "numberofemployees"): Xrm.Attributes.NumberAttribute;
-      (name: "ownerid"): Xrm.Attributes.LookupAttribute;
-      (name: "primarycontactid"): Xrm.Attributes.LookupAttribute;
-      (name: "revenue"): Xrm.Attributes.NumberAttribute;
-      (name: "statecode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "statuscode"): Xrm.Attributes.OptionSetAttribute;
-      (name: "telephone1"): Xrm.Attributes.StringAttribute;
+      (name: "createdon"): Attribute_0;
+      (name: "description"): Attribute_1;
+      (name: "donotemail"): Attribute_2;
+      (name: "industrycode"): Attribute_3;
+      (name: "name"): Attribute_4;
+      (name: "new_billingcustomer"): Attribute_5;
+      (name: "new_contactpreferences"): Attribute_6;
+      (name: "new_creditmultiplier"): Attribute_7;
+      (name: "new_externalreference"): Attribute_8;
+      (name: "new_notificationrecipients"): Attribute_9;
+      (name: "new_riskscore"): Attribute_10;
+      (name: "numberofemployees"): Attribute_11;
+      (name: "ownerid"): Attribute_12;
+      (name: "primarycontactid"): Attribute_13;
+      (name: "revenue"): Attribute_14;
+      (name: "statecode"): Attribute_15;
+      (name: "statuscode"): Attribute_16;
+      (name: "telephone1"): Attribute_17;
     } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>;
   type Controls = {
     get: {
-      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
+      (name: "Contacts_Subgrid"): { getEntityName(): "contact" } & Omit<Xrm.Controls.GridControl, "getEntityName">;
       (name: "IFRAME_AccountReference"): Xrm.Controls.IframeControl;
-      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
+      (name: "Primary_Contact_Quick_View"): QuickView_0;
       (name: "WebResource_AccountHelp"): Xrm.Controls.FramedControl;
-      (name: "createdon"): Xrm.Controls.DateControl;
-      (name: "description"): Xrm.Controls.StringControl;
-      (name: "donotemail"): Xrm.Controls.BooleanControl;
-      (name: "industrycode"): Xrm.Controls.OptionSetControl;
-      (name: "name"): Xrm.Controls.StringControl;
-      (name: "name1"): Xrm.Controls.StringControl;
-      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
-      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
-      (name: "new_externalreference"): Xrm.Controls.NumberControl;
-      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
-      (name: "new_riskscore"): Xrm.Controls.NumberControl;
-      (name: "numberofemployees"): Xrm.Controls.NumberControl;
-      (name: "ownerid"): Xrm.Controls.LookupControl;
-      (name: "primarycontactid"): Xrm.Controls.LookupControl;
-      (name: "revenue"): Xrm.Controls.NumberControl;
-      (name: "statecode"): Xrm.Controls.OptionSetControl;
-      (name: "statuscode"): Xrm.Controls.OptionSetControl;
-      (name: "telephone1"): Xrm.Controls.StringControl;
+      (name: "createdon"): { getAttribute(): Attribute_0 } & Xrm.Controls.DateControl;
+      (name: "description"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
+      (name: "donotemail"): { getAttribute(): Attribute_2 } & Xrm.Controls.BooleanControl;
+      (name: "industrycode"): { getAttribute(): Attribute_3 } & Xrm.Controls.OptionSetControl;
+      (name: "name"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "name1"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): { getAttribute(): Attribute_5 } & LookupControl<"account" | "contact">;
+      (name: "new_contactpreferences"): { getAttribute(): Attribute_6 } & Xrm.Controls.MultiSelectOptionSetControl;
+      (name: "new_creditmultiplier"): { getAttribute(): Attribute_7 } & Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): { getAttribute(): Attribute_8 } & Xrm.Controls.NumberControl;
+      (name: "new_notificationrecipients"): { getAttribute(): Attribute_9 } & Xrm.Controls.LookupControl;
+      (name: "new_riskscore"): { getAttribute(): Attribute_10 } & Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): { getAttribute(): Attribute_11 } & Xrm.Controls.NumberControl;
+      (name: "ownerid"): { getAttribute(): Attribute_12 } & LookupControl<"systemuser" | "team">;
+      (name: "primarycontactid"): { getAttribute(): Attribute_13 } & LookupControl<"contact">;
+      (name: "revenue"): { getAttribute(): Attribute_14 } & Xrm.Controls.NumberControl;
+      (name: "statecode"): { getAttribute(): Attribute_15 } & Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): { getAttribute(): Attribute_16 } & Xrm.Controls.OptionSetControl;
+      (name: "telephone1"): { getAttribute(): Attribute_17 } & Xrm.Controls.StringControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tabs = {
@@ -100,25 +104,177 @@ declare namespace Xrm.Ext.Forms.account.main.Account {
       (name: "SUMMARY_TAB"): Tab_0;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Tab>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Tab>;
+  type QuickForms = {
+    get: {
+      (name: "Primary_Contact_Quick_View"): QuickView_0;
+    } & Xrm.Collection.ItemCollection<Xrm.Controls.QuickFormControl>['get'];
+  } & Xrm.Collection.ItemCollection<Xrm.Controls.QuickFormControl>;
+  type LookupValue<Target extends string> = Xrm.LookupValue & { entityType: Target };
+  type LookupAttribute<Target extends string> = Omit<Xrm.Attributes.LookupAttribute, "getValue" | "setValue"> & {
+    getValue(): LookupValue<Target>[] | null;
+    setValue(value: LookupValue<Target>[] | null): void;
+  };
+  type LookupControl<Target extends string> = Omit<Xrm.Controls.LookupControl,
+    "getAttribute" | "getEntityTypes" | "setEntityTypes" | "addCustomFilter" | "addCustomView"> & {
+    getAttribute(): LookupAttribute<Target>;
+    getEntityTypes(): Target[];
+    setEntityTypes(entityLogicalNames: Target[]): void;
+    addCustomFilter(filter: string, entityLogicalName?: Target): void;
+    addCustomView(viewId: string, entityName: Target, viewDisplayName: string, fetchXml: string, layoutXml: string, isDefault: boolean): void;
+  };
+  type QuickView_0 = {
+    getControl: {
+      (name: "fullname"): Xrm.Controls.StringControl | null;
+      (name: "telephone1"): Xrm.Controls.StringControl | null;
+    } & Xrm.Controls.QuickFormControl['getControl'];
+  } & Xrm.Controls.QuickFormControl;
+  type Attribute_0 = {
+    controls: {
+      get: {
+        (name: "createdon"): { getAttribute(): Attribute_0 } & Xrm.Controls.DateControl;
+      } & Xrm.Attributes.DateAttribute['controls']['get'];
+    } & Xrm.Attributes.DateAttribute['controls'];
+  } & Xrm.Attributes.DateAttribute;
+  type Attribute_1 = {
+    controls: {
+      get: {
+        (name: "description"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
+      } & Xrm.Attributes.StringAttribute['controls']['get'];
+    } & Xrm.Attributes.StringAttribute['controls'];
+  } & Xrm.Attributes.StringAttribute;
+  type Attribute_2 = {
+    controls: {
+      get: {
+        (name: "donotemail"): { getAttribute(): Attribute_2 } & Xrm.Controls.BooleanControl;
+      } & Xrm.Attributes.BooleanAttribute['controls']['get'];
+    } & Xrm.Attributes.BooleanAttribute['controls'];
+  } & Xrm.Attributes.BooleanAttribute;
+  type Attribute_3 = {
+    controls: {
+      get: {
+        (name: "industrycode"): { getAttribute(): Attribute_3 } & Xrm.Controls.OptionSetControl;
+      } & Xrm.Attributes.OptionSetAttribute<1 | 2 | 3>['controls']['get'];
+    } & Xrm.Attributes.OptionSetAttribute<1 | 2 | 3>['controls'];
+  } & Xrm.Attributes.OptionSetAttribute<1 | 2 | 3>;
+  type Attribute_4 = {
+    controls: {
+      get: {
+        (name: "name"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+        (name: "name1"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      } & Xrm.Attributes.StringAttribute['controls']['get'];
+    } & Xrm.Attributes.StringAttribute['controls'];
+  } & Xrm.Attributes.StringAttribute;
+  type Attribute_5 = {
+    controls: {
+      get: {
+        (name: "new_billingcustomer"): { getAttribute(): Attribute_5 } & LookupControl<"account" | "contact">;
+      } & LookupAttribute<"account" | "contact">['controls']['get'];
+    } & LookupAttribute<"account" | "contact">['controls'];
+  } & LookupAttribute<"account" | "contact">;
+  type Attribute_6 = {
+    controls: {
+      get: {
+        (name: "new_contactpreferences"): { getAttribute(): Attribute_6 } & Xrm.Controls.MultiSelectOptionSetControl;
+      } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>['controls']['get'];
+    } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>['controls'];
+  } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>;
+  type Attribute_7 = {
+    controls: {
+      get: {
+        (name: "new_creditmultiplier"): { getAttribute(): Attribute_7 } & Xrm.Controls.NumberControl;
+      } & Xrm.Attributes.NumberAttribute['controls']['get'];
+    } & Xrm.Attributes.NumberAttribute['controls'];
+  } & Xrm.Attributes.NumberAttribute;
+  type Attribute_8 = {
+    controls: {
+      get: {
+        (name: "new_externalreference"): { getAttribute(): Attribute_8 } & Xrm.Controls.NumberControl;
+      } & Xrm.Attributes.NumberAttribute['controls']['get'];
+    } & Xrm.Attributes.NumberAttribute['controls'];
+  } & Xrm.Attributes.NumberAttribute;
+  type Attribute_9 = {
+    controls: {
+      get: {
+        (name: "new_notificationrecipients"): { getAttribute(): Attribute_9 } & Xrm.Controls.LookupControl;
+      } & Xrm.Attributes.LookupAttribute['controls']['get'];
+    } & Xrm.Attributes.LookupAttribute['controls'];
+  } & Xrm.Attributes.LookupAttribute;
+  type Attribute_10 = {
+    controls: {
+      get: {
+        (name: "new_riskscore"): { getAttribute(): Attribute_10 } & Xrm.Controls.NumberControl;
+      } & Xrm.Attributes.NumberAttribute['controls']['get'];
+    } & Xrm.Attributes.NumberAttribute['controls'];
+  } & Xrm.Attributes.NumberAttribute;
+  type Attribute_11 = {
+    controls: {
+      get: {
+        (name: "numberofemployees"): { getAttribute(): Attribute_11 } & Xrm.Controls.NumberControl;
+      } & Xrm.Attributes.NumberAttribute['controls']['get'];
+    } & Xrm.Attributes.NumberAttribute['controls'];
+  } & Xrm.Attributes.NumberAttribute;
+  type Attribute_12 = {
+    controls: {
+      get: {
+        (name: "ownerid"): { getAttribute(): Attribute_12 } & LookupControl<"systemuser" | "team">;
+      } & LookupAttribute<"systemuser" | "team">['controls']['get'];
+    } & LookupAttribute<"systemuser" | "team">['controls'];
+  } & LookupAttribute<"systemuser" | "team">;
+  type Attribute_13 = {
+    controls: {
+      get: {
+        (name: "primarycontactid"): { getAttribute(): Attribute_13 } & LookupControl<"contact">;
+      } & LookupAttribute<"contact">['controls']['get'];
+    } & LookupAttribute<"contact">['controls'];
+  } & LookupAttribute<"contact">;
+  type Attribute_14 = {
+    controls: {
+      get: {
+        (name: "revenue"): { getAttribute(): Attribute_14 } & Xrm.Controls.NumberControl;
+      } & Xrm.Attributes.NumberAttribute['controls']['get'];
+    } & Xrm.Attributes.NumberAttribute['controls'];
+  } & Xrm.Attributes.NumberAttribute;
+  type Attribute_15 = {
+    controls: {
+      get: {
+        (name: "statecode"): { getAttribute(): Attribute_15 } & Xrm.Controls.OptionSetControl;
+      } & Xrm.Attributes.OptionSetAttribute<0 | 1>['controls']['get'];
+    } & Xrm.Attributes.OptionSetAttribute<0 | 1>['controls'];
+  } & Xrm.Attributes.OptionSetAttribute<0 | 1>;
+  type Attribute_16 = {
+    controls: {
+      get: {
+        (name: "statuscode"): { getAttribute(): Attribute_16 } & Xrm.Controls.OptionSetControl;
+      } & Xrm.Attributes.OptionSetAttribute<1 | 2>['controls']['get'];
+    } & Xrm.Attributes.OptionSetAttribute<1 | 2>['controls'];
+  } & Xrm.Attributes.OptionSetAttribute<1 | 2>;
+  type Attribute_17 = {
+    controls: {
+      get: {
+        (name: "telephone1"): { getAttribute(): Attribute_17 } & Xrm.Controls.StringControl;
+      } & Xrm.Attributes.StringAttribute['controls']['get'];
+    } & Xrm.Attributes.StringAttribute['controls'];
+  } & Xrm.Attributes.StringAttribute;
   type Tab_0 = { sections: Tab_0_Sections } & Xrm.Controls.Tab;
   type Tab_0_Section_0 = { controls: Tab_0_Section_0_Controls } & Xrm.Controls.Section;
   type Tab_0_Section_0_Controls = {
     get: {
-      (name: "description"): Xrm.Controls.StringControl;
-      (name: "name"): Xrm.Controls.StringControl;
-      (name: "ownerid"): Xrm.Controls.LookupControl;
-      (name: "primarycontactid"): Xrm.Controls.LookupControl;
-      (name: "telephone1"): Xrm.Controls.StringControl;
+      (name: "description"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
+      (name: "name"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "new_contactpreferences"): { getAttribute(): Attribute_6 } & Xrm.Controls.MultiSelectOptionSetControl;
+      (name: "ownerid"): { getAttribute(): Attribute_12 } & LookupControl<"systemuser" | "team">;
+      (name: "primarycontactid"): { getAttribute(): Attribute_13 } & LookupControl<"contact">;
+      (name: "telephone1"): { getAttribute(): Attribute_17 } & Xrm.Controls.StringControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_0_Section_1 = { controls: Tab_0_Section_1_Controls } & Xrm.Controls.Section;
   type Tab_0_Section_1_Controls = {
     get: {
-      (name: "createdon"): Xrm.Controls.DateControl;
-      (name: "donotemail"): Xrm.Controls.BooleanControl;
-      (name: "industrycode"): Xrm.Controls.OptionSetControl;
-      (name: "statecode"): Xrm.Controls.OptionSetControl;
-      (name: "statuscode"): Xrm.Controls.OptionSetControl;
+      (name: "createdon"): { getAttribute(): Attribute_0 } & Xrm.Controls.DateControl;
+      (name: "donotemail"): { getAttribute(): Attribute_2 } & Xrm.Controls.BooleanControl;
+      (name: "industrycode"): { getAttribute(): Attribute_3 } & Xrm.Controls.OptionSetControl;
+      (name: "statecode"): { getAttribute(): Attribute_15 } & Xrm.Controls.OptionSetControl;
+      (name: "statuscode"): { getAttribute(): Attribute_16 } & Xrm.Controls.OptionSetControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_0_Sections = {
@@ -131,21 +287,21 @@ declare namespace Xrm.Ext.Forms.account.main.Account {
   type Tab_1_Section_0 = { controls: Tab_1_Section_0_Controls } & Xrm.Controls.Section;
   type Tab_1_Section_0_Controls = {
     get: {
-      (name: "new_creditmultiplier"): Xrm.Controls.NumberControl;
-      (name: "new_externalreference"): Xrm.Controls.NumberControl;
-      (name: "new_riskscore"): Xrm.Controls.NumberControl;
-      (name: "numberofemployees"): Xrm.Controls.NumberControl;
-      (name: "revenue"): Xrm.Controls.NumberControl;
+      (name: "new_creditmultiplier"): { getAttribute(): Attribute_7 } & Xrm.Controls.NumberControl;
+      (name: "new_externalreference"): { getAttribute(): Attribute_8 } & Xrm.Controls.NumberControl;
+      (name: "new_riskscore"): { getAttribute(): Attribute_10 } & Xrm.Controls.NumberControl;
+      (name: "numberofemployees"): { getAttribute(): Attribute_11 } & Xrm.Controls.NumberControl;
+      (name: "revenue"): { getAttribute(): Attribute_14 } & Xrm.Controls.NumberControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_1_Section_1 = { controls: Tab_1_Section_1_Controls } & Xrm.Controls.Section;
   type Tab_1_Section_1_Controls = {
     get: {
-      (name: "Contacts_Subgrid"): Xrm.Controls.GridControl;
-      (name: "Primary_Contact_Quick_View"): Xrm.Controls.QuickFormControl;
-      (name: "name1"): Xrm.Controls.StringControl;
-      (name: "new_billingcustomer"): Xrm.Controls.LookupControl;
-      (name: "new_notificationrecipients"): Xrm.Controls.LookupControl;
+      (name: "Contacts_Subgrid"): { getEntityName(): "contact" } & Omit<Xrm.Controls.GridControl, "getEntityName">;
+      (name: "Primary_Contact_Quick_View"): QuickView_0;
+      (name: "name1"): { getAttribute(): Attribute_4 } & Xrm.Controls.StringControl;
+      (name: "new_billingcustomer"): { getAttribute(): Attribute_5 } & LookupControl<"account" | "contact">;
+      (name: "new_notificationrecipients"): { getAttribute(): Attribute_9 } & Xrm.Controls.LookupControl;
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_1_Section_2 = { controls: Tab_1_Section_2_Controls } & Xrm.Controls.Section;

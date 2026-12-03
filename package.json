@@ -47,6 +47,6 @@
     "vite": "7.3.8",
     "vitest": "4.1.12",
     "xrm-mock": "3.6.2",
-    "xrmtypesgen": "2.0.0-beta.4"
+    "xrmtypesgen": "2.0.0-beta.5"
   }
 }

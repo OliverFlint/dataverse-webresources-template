@@ -44,6 +44,11 @@
                   "name": "description",
                   "attribute": "description",
                   "classId": "e0dece4b-6fc8-4a8f-a065-082708572369"
+                },
+                {
+                  "name": "new_contactpreferences",
+                  "attribute": "new_contactpreferences",
+                  "classId": "4aa28ab7-9c13-4f57-a73d-ad894d048b5f"
                 }
               ]
             },
@@ -133,12 +138,25 @@
                 {
                   "name": "Contacts_Subgrid",
                   "attribute": null,
-                  "classId": "e7a81278-8635-4d9e-8d4d-59480b391c5b"
+                  "classId": "e7a81278-8635-4d9e-8d4d-59480b391c5b",
+                  "entityName": "contact"
                 },
                 {
                   "name": "Primary_Contact_Quick_View",
                   "attribute": null,
-                  "classId": "69af7dca-2e3b-4ee7-9201-0da731dd2413"
+                  "classId": "69af7dca-2e3b-4ee7-9201-0da731dd2413",
+                  "quickViewControls": [
+                    {
+                      "name": "fullname",
+                      "attribute": "fullname",
+                      "classId": "4273edbd-ac1d-40d3-9fb2-095c621b552d"
+                    },
+                    {
+                      "name": "telephone1",
+                      "attribute": "telephone1",
+                      "classId": "4273edbd-ac1d-40d3-9fb2-095c621b552d"
+                    }
+                  ]
                 }
               ]
             },
@@ -187,6 +205,11 @@
                   "name": "description",
                   "attribute": "description",
                   "classId": "e0dece4b-6fc8-4a8f-a065-082708572369"
+                },
+                {
+                  "name": "new_contactpreferences",
+                  "attribute": "new_contactpreferences",
+                  "classId": "4aa28ab7-9c13-4f57-a73d-ad894d048b5f"
                 }
               ]
             }
@@ -213,7 +236,8 @@
         },
         {
           "name": "industrycode",
-          "kind": "Picklist"
+          "kind": "Picklist",
+          "options": [1, 2, 3]
         },
         {
           "name": "name",
@@ -221,7 +245,13 @@
         },
         {
           "name": "new_billingcustomer",
-          "kind": "Customer"
+          "kind": "Customer",
+          "targets": ["account", "contact"]
+        },
+        {
+          "name": "new_contactpreferences",
+          "kind": "MultiSelectPicklistType",
+          "options": [100000000, 100000001, 100000002]
         },
         {
           "name": "new_creditmultiplier",
@@ -245,11 +275,13 @@
         },
         {
           "name": "ownerid",
-          "kind": "Owner"
+          "kind": "Owner",
+          "targets": ["systemuser", "team"]
         },
         {
           "name": "primarycontactid",
-          "kind": "Lookup"
+          "kind": "Lookup",
+          "targets": ["contact"]
         },
         {
           "name": "revenue",
@@ -257,11 +289,13 @@
         },
         {
           "name": "statecode",
-          "kind": "State"
+          "kind": "State",
+          "options": [0, 1]
         },
         {
           "name": "statuscode",
-          "kind": "Status"
+          "kind": "Status",
+          "options": [1, 2]
         },
         {
           "name": "telephone1",
