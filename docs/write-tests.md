@@ -34,6 +34,7 @@ Run just that file with `npm test -- tests/account-phone.test.ts`, or run `npm r
 ## Test commands and shared code
 
 - Pass `XrmMockGenerator.getFormContext()` to a classic command that receives `PrimaryControl`. Stub global APIs such as `Xrm.Navigation.openAlertDialog` with `vi.stubGlobal` and call `vi.unstubAllGlobals()` in `afterEach`.
+- For an async example, see the saved Account name cases in [the handler tests](../tests/handlers.test.ts). They await the command and stub `Xrm.WebApi.retrieveRecord` to resolve or reject. The unsaved-record case verifies the command can skip the API call.
 - Import pure helpers directly and test their inputs and outputs without initializing xrm-mock.
 - Use [the bundle tests](../tests/bundles.test.mjs) for behavior at the browser boundary, such as whether a library exposes its handler under the configured namespace.
 

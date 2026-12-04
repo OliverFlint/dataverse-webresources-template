@@ -32,6 +32,7 @@ describe('browser bundles', () => {
       expect(typeof account.Main.onNameChange).toBe('function');
       expect(typeof account.QuickCreate.onLoad).toBe('function');
       expect(typeof sandbox.Contoso.Commands.Account.showAccountName).toBe('function');
+      expect(typeof sandbox.Contoso.Commands.Account.showSavedAccountName).toBe('function');
       expect(Object.keys(sandbox)).toEqual(['Contoso']);
 
       const handler = account.Main.onLoad;

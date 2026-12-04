@@ -104,6 +104,16 @@ The dry run checks the local manifest and files and lists the target and resourc
 
 Run one deployment at a time per environment. If a request fails, earlier uploads may already exist. Correct the error and rerun the command to finish uploading and publishing.
 
+### Deploy selected resources
+
+Pass `--resource` with the exact Dataverse resource name from `dist/webresources.json`. Repeat the flag to select multiple resources. Omit it to deploy every resource in the manifest.
+
+```sh
+npm run deploy -- --url https://example.crm.dynamics.com --solution ExampleSolution --resource new_/js/commands/account.js --dry-run
+```
+
+The dry run lists the selected resources. Remove `--dry-run` to deploy them. The command rejects unknown names before signing in. Include related HTML, CSS, and images together when their changes depend on one another.
+
 You can also upload the files from `dist/` manually in Power Apps, using the names and types from `dist/webresources.json`.
 
 ## Register the example handlers
@@ -118,6 +128,8 @@ For form events, enable **Pass execution context as first parameter**. For the c
 | `new_/js/forms/account/main.js`         | Account Main form `name` OnChange | `Contoso.Forms.Account.Main.onNameChange`  |
 | `new_/js/forms/account/quick-create.js` | Account Quick Create form OnLoad  | `Contoso.Forms.Account.QuickCreate.onLoad` |
 | `new_/js/commands/account.js`           | Classic Account main-form command | `Contoso.Commands.Account.showAccountName` |
+
+The same command library exports `Contoso.Commands.Account.showSavedAccountName` as an async example you can register on a second classic command with `PrimaryControl`. It reads the saved Account Name using `Xrm.WebApi.retrieveRecord`. For an unsaved record or a failed request, it shows a message in a dialog. [Microsoft Client API reference](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/reference/xrm-webapi/retrieverecord)
 
 The main-form example uses the Name and Main Phone columns. The Quick Create example uses Name. Form and command modules use ordinary TypeScript exports. Shared modules are bundled into each consumer. Each script adds its own namespace, preserving existing siblings and rejecting an occupied leaf. Loading the same script twice leaves its handlers registered once.
 

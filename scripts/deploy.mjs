@@ -5,7 +5,8 @@ import { readResources } from './build.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const guid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-const usage = 'npm run deploy -- --url <Dataverse URL> --solution <unique name> [--dry-run]';
+const usage =
+  'npm run deploy -- --url <Dataverse URL> --solution <unique name> [--resource <Dataverse name>]... [--dry-run]';
 
 function getAccessToken(origin) {
   const args = [
@@ -92,6 +93,7 @@ async function deploy() {
     options: {
       url: { type: 'string' },
       solution: { type: 'string' },
+      resource: { type: 'string', multiple: true },
       'dry-run': { type: 'boolean' },
       help: { type: 'boolean' },
     },
@@ -109,6 +111,15 @@ async function deploy() {
   const { origin } = new URL(values.url);
   const solution = values.solution;
   const resources = await readResources();
+  const requested = new Set(values.resource);
+  const selected = requested.size ? resources.filter(({ name }) => requested.has(name)) : resources;
+  if (requested.size && selected.length !== requested.size) {
+    const known = new Set(resources.map(({ name }) => name));
+    const unknown = [...requested].filter((name) => !known.has(name));
+    throw new Error(
+      `Unknown web resource name(s): ${unknown.join(', ')}. Check config/webresources.json or dist/webresources.json.`,
+    );
+  }
   const manifest = await readFile(new URL('webresources.json', dist), 'utf8').catch((error) => {
     if (error.code !== 'ENOENT') throw error;
     throw new Error('Build output is missing. Run npm run build first.');
@@ -119,7 +130,7 @@ async function deploy() {
     );
   }
   const uploads = await Promise.all(
-    resources.map(async ({ name, output, dataverseType }) => ({
+    selected.map(async ({ name, output, dataverseType }) => ({
       name,
       dataverseType,
       content: (await readFile(new URL(output, dist))).toString('base64'),
