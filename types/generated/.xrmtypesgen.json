@@ -6,13 +6,13 @@
       "path": "Xrm/Forms/account/main/Account.d.ts",
       "symbol": "Xrm.Ext.Forms.account.main.Account.Form",
       "formId": "11111111-1111-1111-1111-111111111111",
-      "hash": "8984b61478dad7b1e77efb04fa05c5299df5d4488ed30764bc2134ef859654fb"
+      "hash": "f70a21a093ac1a9c060b496a3949bdc6402666c5214408c2e64e07ec78ec7385"
     },
     {
       "path": "Xrm/Forms/account/quickcreate/AccountQuickCreate.d.ts",
       "symbol": "Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate.Form",
       "formId": "22222222-2222-2222-2222-222222222222",
-      "hash": "df20c208981c04961089f55eb7dc62da5963959cb098c45ca568c9f0ddf8c358"
+      "hash": "a15043fc868552a1fb3de6c115c49922babe7f7b109bf0f012cd445dd6a579d0"
     }
   ]
 }

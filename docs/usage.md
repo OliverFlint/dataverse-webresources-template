@@ -27,7 +27,7 @@ The [synthetic Account snapshot](../config/forms.snapshot.json) covers Main and 
 
 The generator adds named lookups to the base form declarations. Use `@types/xrm` for global APIs such as `Xrm.WebApi` and `Xrm.Navigation`, and for the rest of the Client API surface it declares. [Microsoft Client API object model](https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/clientapi/understand-clientapi-object-model)
 
-XrmTypesGen is pinned to [2.0.0-beta.5](https://www.npmjs.com/package/xrmtypesgen/v/2.0.0-beta.5). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
+XrmTypesGen is pinned to [2.0.0-beta.7](https://www.npmjs.com/package/xrmtypesgen/v/2.0.0-beta.7). Its CLI uses the `generate` subcommand with flags. The JSON input is a versioned metadata snapshot. The web-resource manifest only supplies build settings.
 
 ```sh
 npm run generate:types
@@ -51,7 +51,7 @@ npm run generate:types:live -- --url https://example.crm.dynamics.com --auth azu
 
 Use a fresh filename for each export. Review the snapshot before committing because it can include your environment URL and form metadata. Once reviewed, replace `config/forms.snapshot.json`. The generator binds its output manifest to an environment and selector. If you're replacing the starter snapshot or changing either source value, remove the old tracked `types/generated/` directory with `git rm -r types/generated` before regenerating. For subsequent captures from the same source, generate over the existing directory. Update your handler casts and tests to match the generated form names, run `npm run format` and `npm run validate`, then stage the reviewed snapshot and declarations.
 
-The beta also supports `device-code` and `client-secret` authentication. See the [published source documentation](https://www.npmjs.com/package/xrmtypesgen/v/2.0.0-beta.5) for details.
+The beta also supports `device-code` and `client-secret` authentication. See the [published source documentation](https://www.npmjs.com/package/xrmtypesgen/v/2.0.0-beta.7) for details.
 
 ## Configure and build web resources
 

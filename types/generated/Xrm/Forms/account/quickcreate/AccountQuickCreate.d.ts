@@ -8,10 +8,10 @@ declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
       (name: "primarycontactid"): Attribute_3;
     } & Xrm.FormContext['getAttribute'];
     getControl: {
-      (name: "description"): { getAttribute(): Attribute_0 } & Xrm.Controls.StringControl;
-      (name: "name"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
-      (name: "new_contactpreferences"): { getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl;
-      (name: "primarycontactid"): { getAttribute(): Attribute_3 } & LookupControl<"contact">;
+      (name: "description"): ({ getAttribute(): Attribute_0 } & Xrm.Controls.StringControl);
+      (name: "name"): ({ getAttribute(): Attribute_1 } & Xrm.Controls.StringControl);
+      (name: "new_contactpreferences"): ({ getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl);
+      (name: "primarycontactid"): ({ getAttribute(): Attribute_3 } & LookupControl<"contact">);
     } & Xrm.FormContext['getControl'];
     data: { attributes: Attributes; entity: { attributes: Attributes } & Xrm.Entity } & Xrm.Data;
     ui: { tabs: Tabs; controls: Controls; quickForms: QuickForms } & Xrm.Ui;
@@ -26,10 +26,10 @@ declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
   } & Xrm.Collection.ItemCollection<Xrm.Attributes.Attribute>;
   type Controls = {
     get: {
-      (name: "description"): { getAttribute(): Attribute_0 } & Xrm.Controls.StringControl;
-      (name: "name"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
-      (name: "new_contactpreferences"): { getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl;
-      (name: "primarycontactid"): { getAttribute(): Attribute_3 } & LookupControl<"contact">;
+      (name: "description"): ({ getAttribute(): Attribute_0 } & Xrm.Controls.StringControl);
+      (name: "name"): ({ getAttribute(): Attribute_1 } & Xrm.Controls.StringControl);
+      (name: "new_contactpreferences"): ({ getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl);
+      (name: "primarycontactid"): ({ getAttribute(): Attribute_3 } & LookupControl<"contact">);
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tabs = {
@@ -54,28 +54,28 @@ declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
   type Attribute_0 = {
     controls: {
       get: {
-        (name: "description"): { getAttribute(): Attribute_0 } & Xrm.Controls.StringControl;
+        (name: "description"): ({ getAttribute(): Attribute_0 } & Xrm.Controls.StringControl);
       } & Xrm.Attributes.StringAttribute['controls']['get'];
     } & Xrm.Attributes.StringAttribute['controls'];
   } & Xrm.Attributes.StringAttribute;
   type Attribute_1 = {
     controls: {
       get: {
-        (name: "name"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
+        (name: "name"): ({ getAttribute(): Attribute_1 } & Xrm.Controls.StringControl);
       } & Xrm.Attributes.StringAttribute['controls']['get'];
     } & Xrm.Attributes.StringAttribute['controls'];
   } & Xrm.Attributes.StringAttribute;
   type Attribute_2 = {
     controls: {
       get: {
-        (name: "new_contactpreferences"): { getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl;
+        (name: "new_contactpreferences"): ({ getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl);
       } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>['controls']['get'];
     } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>['controls'];
   } & Xrm.Attributes.MultiSelectOptionSetAttribute<100000000 | 100000001 | 100000002>;
   type Attribute_3 = {
     controls: {
       get: {
-        (name: "primarycontactid"): { getAttribute(): Attribute_3 } & LookupControl<"contact">;
+        (name: "primarycontactid"): ({ getAttribute(): Attribute_3 } & LookupControl<"contact">);
       } & LookupAttribute<"contact">['controls']['get'];
     } & LookupAttribute<"contact">['controls'];
   } & LookupAttribute<"contact">;
@@ -83,10 +83,10 @@ declare namespace Xrm.Ext.Forms.account.quickcreate.AccountQuickCreate {
   type Tab_0_Section_0 = { controls: Tab_0_Section_0_Controls } & Xrm.Controls.Section;
   type Tab_0_Section_0_Controls = {
     get: {
-      (name: "description"): { getAttribute(): Attribute_0 } & Xrm.Controls.StringControl;
-      (name: "name"): { getAttribute(): Attribute_1 } & Xrm.Controls.StringControl;
-      (name: "new_contactpreferences"): { getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl;
-      (name: "primarycontactid"): { getAttribute(): Attribute_3 } & LookupControl<"contact">;
+      (name: "description"): ({ getAttribute(): Attribute_0 } & Xrm.Controls.StringControl);
+      (name: "name"): ({ getAttribute(): Attribute_1 } & Xrm.Controls.StringControl);
+      (name: "new_contactpreferences"): ({ getAttribute(): Attribute_2 } & Xrm.Controls.MultiSelectOptionSetControl);
+      (name: "primarycontactid"): ({ getAttribute(): Attribute_3 } & LookupControl<"contact">);
     } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>['get'];
   } & Xrm.Collection.ItemCollection<Xrm.Controls.Control>;
   type Tab_0_Sections = {
